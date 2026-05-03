@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровое досье | valensivve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a1128, #020513);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+            linear-gradient(rgba(0, 255, 200, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 200, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dossier {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 100%;
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(0, 255, 200, 0.18);
+            border-radius: 2.5rem;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 200, 0.12), inset 0 0 60px rgba(0, 180, 216, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .dossier:hover {
+            box-shadow: 0 35px 65px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.25), inset 0 0 80px rgba(0, 200, 180, 0.12);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .avatar-frame {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00e5ff, #007c7c);
+            padding: 3px;
+            box-shadow: 0 0 28px rgba(0, 255, 200, 0.5);
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0b1a2f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #00ffc8;
+            text-shadow: 0 0 15px #00ffc8;
+            background-image: radial-gradient(circle at 30% 30%, #1a3b4e, #041221);
+            border: 2px solid rgba(0, 255, 200, 0.4);
+        }
+
+        .alias-block h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #e0f7fa;
+            text-shadow: 0 0 18px #00b8d4;
+            line-height: 1.1;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .alias-block .badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid #00e5ff; 
+            color: #b2f5ff;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 0.4rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 1.4rem;
+            padding: 1.2rem 1rem;
+            backdrop-filter: blur(10px);
+            transition: 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .info-card:hover {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7f9fbf;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #f0f9ff;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7f9fbf;
+            font-weight: 800;
+        }
+
+        .country-flag {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px #00b8ff);
+        }
+
+        .biography-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .story-block {
+            background: rgba(0, 20, 30, 0.55);
+            border-left: 4px solid #00e5a0;
+            border-radius: 1rem;
+            padding: 1.4rem 1.8rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .story-block p {
+            color: #ccdeff;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-top: 0.4rem;
+            font-weight: 400;
+        }
+
+        .story-block strong {
+            color: #8dfce8;
+            font-weight: 600;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #00ffc3;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title i {
+            font-style: normal;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            background: #0b2738;
+            border: 1px solid #2aa78a;
+            padding: 0.45rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b3ffe8;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tag:hover {
+            background: #115e55;
+            border-color: #00ffc8;
+            color: white;
+            box-shadow: 0 0 14px #00b894;
+        }
+
+        hr {
+            border: 0.5px solid rgba(0, 255, 200, 0.15);
+            margin: 0.5rem 0 1.2rem 0;
+        }
+
+        .footer-note {
+            text-align: right;
+            color: #4b6f8a;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+            margin-top: 0.3rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @media (max-width: 550px) {
+            .dossier {
+                padding: 1.8rem;
+            }
+            .alias-block h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dossier">
+        <div class="profile-header">
+            <div class="avatar-frame">
+                <div class="avatar">V</div>
+            </div>
+            <div class="alias-block">
+                <h1>valensivve</h1>
+                <span class="badge">ⵗ active node</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="info-label">Возраст</span>
+                <span class="info-value">16 лет</span>
+            </div>
+            <div class="info-card">
+                <span class="info-label">Страна</span>
+                <span class="info-value">
+                    <span class="country-flag">🇷🇺</span> Россия
+                </span>
+            </div>
+        </div>
+        <div class="info-card">
+            <span class="info-label">Псевдоним</span>
+            <span class="info-value">valensivve</span>
+        </div>
+    </div>
+
+    <div class="biography-section">
+        <div class="story-block">
+            <div class="section-title">
+                <span>📡</span> Цифровой путь
+            </div>
+            <p>
+                <strong>5 лет</strong> интенсивного обучения в специализированной IT-школе.
+                Погружение в архитектуру систем, алгоритмы и написание чистого кода.
+                За эти годы сформировались мышление, нацеленное на поиск нестандартных решений.
+            </p>
+        </div>
+
+        <div class="story-block">
+            <div class="section-title">
+                <span>🕶️</span> Теневая аналитика
+            </div>
+            <p>
+                <strong>Бывший OSINT-разведчик</strong>. Специализация на сборе, верификации и анализе данных
+                из открытых источников. Опыт работы с цифровыми следами, геопространственной разведкой и построением связей в сложных информационных массивах.
+                Сейчас эти навыки применяю для создания защищенных и умных веб-решений.
+            </p>
+        </div>
+    </div>
+
+    <div>
+        <div class="section-title" style="margin-bottom: 0.3rem;">
+            <span>⚙️</span> Стек & навыки
+            <div>
+                <div class="skill-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">JavaScript / TS</span>
+                    <span class="tag">React / Next</span>
+                    <span class="tag">OSINT Tools</span>
+                    <span class="tag">SQL / NoSQL</span>
+                    <span class="tag">Dark Web Analysis</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">C++ (basics)</span>
+                </div>
+                <p style="color: #9bb5d4; margin-top: 1rem; font-size: 0.95rem; font-style: italic;">
+                    «Пишу код, который не просто работает, а видит то, что скрыто.»
+                </p>
+            </div>
+
+            <hr>
+
+            <div class="footer-note">
+                // биография · private ledger
+            </div>
+        </div>
+    </div>
+</body>
+</html>
